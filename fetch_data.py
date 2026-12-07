@@ -55,3 +55,4 @@ if __name__ == "__main__":
         print(table.head())
         save_data(table, RAW_FILE)
 
+

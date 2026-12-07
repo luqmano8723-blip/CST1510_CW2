@@ -57,3 +57,4 @@ right.bar_chart(df.groupby(category)[value].mean())
 
 st.subheader(f"Every row: {value}")
 st.line_chart(df[value].reset_index(drop=True))
+

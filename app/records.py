@@ -89,3 +89,4 @@ def delete_record(conn, row_id):
     cur.execute("DELETE FROM " + TABLE + " WHERE rowid = ?", (row_id,))
     conn.commit()
     return cur.rowcount
+

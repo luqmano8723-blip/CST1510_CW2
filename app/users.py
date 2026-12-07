@@ -98,3 +98,4 @@ def migrate_users_file(conn, path):
                 add_user(conn, name, password_hash)
                 added = added + 1
     return added
+

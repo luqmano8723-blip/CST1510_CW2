@@ -41,3 +41,4 @@ df = df.sort_values(sort_column, ascending=not largest_first)
 st.caption(f"Showing {len(df)} of {count_records(conn)} rows")
 st.dataframe(df, hide_index=True)
 conn.close()
+

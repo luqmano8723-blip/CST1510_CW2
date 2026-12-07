@@ -11,3 +11,4 @@ def create_user_table(conn):
     """)
     conn.commit()
 
+

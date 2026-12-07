@@ -23,3 +23,4 @@ if __name__ == "__main__":
     moved = migrate_users_file(conn, users_file)
     print(f"Moved {moved} user(s) from users.txt into the users table.")
     conn.close()
+

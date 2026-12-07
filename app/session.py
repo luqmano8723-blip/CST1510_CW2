@@ -26,3 +26,4 @@ def require_login():
         st.warning("Please log in first: go to the Home page.")
         st.stop() 
     st.sidebar.write("Logged in as **" + st.session_state["username"] + "**")
+
