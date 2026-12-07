@@ -12,8 +12,8 @@
 !DATA/
 !DATA/raw.csv
 
-!app_model/
-!app_model/*.py
+!app/
+!app/*.py
 
 !pages/
 !pages/*.py

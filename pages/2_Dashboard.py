@@ -1,12 +1,8 @@
-"""
-pages/2_Dashboard.py - Week 11: numbers and charts about the data.
-"""
-
 import streamlit as st
 
-from app_model.db import connect_database
-from app_model.records import get_all_records
-from app_model.session import require_login
+from app.db import connect_database
+from app.records import get_all_records
+from app.session import require_login
 
 
 st.set_page_config(page_title="Dashboard", layout="wide")

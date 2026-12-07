@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 
 import auth
-from app_model.records import add_record, delete_record, update_record
-from app_model.schema import create_user_table
-from app_model.users import login_user, register_user
+from app.records import add_record, delete_record, update_record
+from app.schema import create_user_table
+from app.users import login_user, register_user
 
 
 class AuthFileTests(unittest.TestCase):

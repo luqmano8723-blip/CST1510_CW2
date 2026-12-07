@@ -1,15 +1,8 @@
-"""
-fetch_data.py - Week 8: get data from an API and save it as DATA/raw.csv.
-
-Run it:  python fetch_data.py
-"""
-
 from pathlib import Path
 
 import pandas as pd
 import requests
 
-# ---- Settings: the only part you change for your own data ----------------
 
 URL = "https://api.github.com/orgs/python/repos"
 PARAMS = {"per_page": 100}
@@ -20,7 +13,6 @@ MUST_HAVE = ["language"]
 
 RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
 
-# ---- The functions ----------------------------------------------------------
 
 
 def get_data(url, params):

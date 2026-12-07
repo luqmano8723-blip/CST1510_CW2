@@ -1,8 +1,3 @@
-"""
-Create the tables.
-"""
-
-
 def create_user_table(conn):
     """Create the users table if it is not there yet."""
     cur = conn.cursor()
@@ -15,3 +10,4 @@ def create_user_table(conn):
         )
     """)
     conn.commit()
+

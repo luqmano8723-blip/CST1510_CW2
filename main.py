@@ -1,15 +1,9 @@
-"""
-main.py - Week 11: home page for login and registration.
-
-Run it: streamlit run main.py
-"""
-
 import streamlit as st
 
-from app_model.db import connect_database
-from app_model.schema import create_user_table
-from app_model.session import init_session, log_in, log_out
-from app_model.users import get_user, login_user, register_user
+from app.db import connect_database
+from app.schema import create_user_table
+from app.session import init_session, log_in, log_out
+from app.users import get_user, login_user, register_user
 
 
 st.set_page_config(page_title="CST1510 Data App", layout="wide")

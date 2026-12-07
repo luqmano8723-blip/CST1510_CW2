@@ -1,17 +1,7 @@
-"""
-auth.py - Week 9: register and log in from the terminal.
-
-Passwords are hashed with bcrypt. Users are kept in DATA/users.txt,
-one user per line: username,hash
-"""
-
 from pathlib import Path
-
 import bcrypt
 
-
 USERS_FILE = Path(__file__).parent / "DATA" / "users.txt"
-
 
 def generate_hash(password):
     """Turn a password into a bcrypt hash, returned as text."""
@@ -76,7 +66,7 @@ def login_user(username, password, path=USERS_FILE):
 
 
 def main():
-    """Run a small terminal menu."""
+    """Run a small menu in the terminal ."""
     while True:
         print("\n1. Register\n2. Log in\n3. Exit")
         choice = input("> ").strip()
