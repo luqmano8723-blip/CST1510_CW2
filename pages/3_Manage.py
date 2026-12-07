@@ -14,11 +14,11 @@ conn = connect_database()
 try:
     df = get_all_records(conn)
 except Exception:
-    st.info("The database has no data yet. Run `python load_data.py` in the terminal first.")
+    st.info("No data yet. Run `python load_data.py` in the terminal.")
     st.stop()
 
 if df.empty:
-    st.info("The database is empty. Run `python load_data.py` in the terminal first.")
+    st.info("The database is empty. Run `python load_data.py` in the terminal.")
     st.stop()
 
 columns = get_columns(conn)

@@ -4,7 +4,6 @@ import bcrypt
 USERS_FILE = Path(__file__).parent / "DATA" / "users.txt"
 
 def generate_hash(password):
-    """Turn a password into a bcrypt hash, returned as text."""
     byte_password = password.encode("utf-8")
     salt = bcrypt.gensalt()
     hashed = bcrypt.hashpw(byte_password, salt)
@@ -12,12 +11,10 @@ def generate_hash(password):
 
 
 def is_valid_hash(password, hashed):
-    """Return True if password matches hashed."""
     return bcrypt.checkpw(password.encode("utf-8"), hashed.encode("utf-8"))
 
 
 def user_exists(username, path=USERS_FILE):
-    """Return True if username is already in the file."""
     if not path.exists():
         return False
     with open(path, "r", encoding="utf-8") as file:
@@ -31,26 +28,26 @@ def user_exists(username, path=USERS_FILE):
     return False
 
 
+
 def register_user(username, password, path=USERS_FILE):
-    """Register a user. Returns (success, message)."""
     username = username.strip()
     if not username or "," in username:
-        return False, "Username cannot be empty or contain a comma."
+        return False
     if len(password) < 8:
-        return False, "Password must be at least 8 characters."
+        return False
     if len(password.encode("utf-8")) > 72:
         return False, "Password must be 72 bytes or fewer."
     if user_exists(username, path):
-        return False, "That username is already taken."
+        return False
 
     path.parent.mkdir(exist_ok=True)
     with open(path, "a", encoding="utf-8") as file:
         file.write(f"{username},{generate_hash(password)}\n")
-    return True, "Registered. You can log in now."
+    return True
+
 
 
 def login_user(username, password, path=USERS_FILE):
-    """Check a login. Returns (success, message)."""
     if path.exists():
         with open(path, "r", encoding="utf-8") as file:
             for line in file:
@@ -62,11 +59,11 @@ def login_user(username, password, path=USERS_FILE):
                     if is_valid_hash(password, stored_hash):
                         return True, "Welcome back!"
                     break
-    return False, "Wrong username or password."
+    return False,
+
 
 
 def main():
-    """Run a small menu in the terminal ."""
     while True:
         print("\n1. Register\n2. Log in\n3. Exit")
         choice = input("> ").strip()

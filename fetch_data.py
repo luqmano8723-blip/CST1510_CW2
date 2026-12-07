@@ -16,7 +16,7 @@ RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
 
 
 def get_data(url, params):
-    """Ask the API for data. Returns the JSON reply, or None if something went wrong."""
+    """Asks the API for data. Returns the JSON reply, or None if something went wrong."""
     try:
         response = requests.get(url, params=params, timeout=15)
         response.raise_for_status()          
@@ -33,7 +33,7 @@ def make_table(data, records_key):
 
 
 def tidy_data(df):
-    """Rename, keep and clean the columns."""
+    """This renames, keep and clean the columns."""
     df = df.rename(columns=RENAME)
     df = df[KEEP]
     df = df.dropna(subset=MUST_HAVE)
@@ -41,7 +41,7 @@ def tidy_data(df):
 
 
 def save_data(df, path):
-    """Save the table as a CSV file."""
+    """Saves the table as a CSV file."""
     path.parent.mkdir(exist_ok=True)
     df.to_csv(path, index=False)
     print(f"Saved {len(df)} rows to {path}")
