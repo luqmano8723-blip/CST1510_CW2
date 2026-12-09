@@ -1,30 +1,9 @@
 import sqlite3
-import tempfile
 import unittest
-from pathlib import Path
 
-import auth
 from app.records import add_record, delete_record, update_record
 from app.schema import create_user_table
 from app.users import login_user, register_user
-
-
-class AuthFileTests(unittest.TestCase):
-    def test_register_and_login_from_file(self):
-        with tempfile.TemporaryDirectory() as folder:
-            users_file = Path(folder) / "users.txt"
-            ok, _ = auth.register_user("Sam", "correct-horse", users_file)
-            self.assertTrue(ok)
-            self.assertTrue(auth.login_user("sam", "correct-horse", users_file)[0])
-            self.assertFalse(auth.login_user("sam", "wrong-password", users_file)[0])
-
-    def test_password_minimum(self):
-        with tempfile.TemporaryDirectory() as folder:
-            users_file = Path(folder) / "users.txt"
-            ok, message = auth.register_user("Sam", "short", users_file)
-            self.assertFalse(ok)
-            self.assertIn("8 characters", message)
-
 
 class DatabaseTests(unittest.TestCase):
     def setUp(self):

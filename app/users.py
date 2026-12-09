@@ -1,7 +1,6 @@
 import sqlite3
 import bcrypt
 
-
 def generate_hash(password):
     password_bytes = password.encode("utf-8")
     salt = bcrypt.gensalt()
@@ -13,6 +12,16 @@ def is_valid_hash(password, hashed):
     hashed_bytes = hashed.encode("utf-8")
     return bcrypt.checkpw(password_bytes, hashed_bytes)
 
+class User:
+    def __init__(self, user_id, username, password_hash, role):
+        self.id = user_id
+        self.username = username
+        self.password_hash = password_hash
+        self.role = role
+
+    def check_password(self, password):
+        return is_valid_hash(password, self.password_hash)
+
 def add_user(conn, username, password_hash, role="user"):
     cur = conn.cursor()
     cur.execute(
@@ -23,8 +32,14 @@ def add_user(conn, username, password_hash, role="user"):
 
 def get_user(conn, username):
     cur = conn.cursor()
-    cur.execute("SELECT * FROM users WHERE username = ?", (username,))
-    return cur.fetchone()
+    cur.execute(
+        "SELECT id, username, password_hash, role FROM users WHERE username = ?",
+        (username,),
+    )
+    row = cur.fetchone()
+    if row is None:
+        return None
+    return User(*row)
 
 def get_all_users(conn):
     cur = conn.cursor()
@@ -67,7 +82,7 @@ def login_user(conn, username, password):
     user = get_user(conn, username.strip())
 
     if user is not None:
-        if is_valid_hash(password, user[2]):
+        if user.check_password(password):
             return True, "Welcome back user!"
 
     return False, "Wrong username or password please try again."
