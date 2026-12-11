@@ -127,7 +127,7 @@ CST1510_CW2/
 
 ## Author
 
-Luqman Omar M01067439
+L.O M01067439
 
 Built for CST1510, Middlesex University.
 
@@ -137,4 +137,4 @@ Built for CST1510, Middlesex University.
 
 - Libraries:[Streamlit](https://docs.streamlit.io/), [pandas](https://pandas.pydata.org/), [Requests](https://requests.readthedocs.io/) and [bcrypt](https://pypi.org/project/bcrypt/)
 
-- Generative AI: I used Copilot and Claude to help debug and review small sections of code the finished application. I checked the suggestions and am responsible for understanding the submitted code.
+- Generative AI: I used Copilot and Claude to help debug and review small sections of code the finished application. 
